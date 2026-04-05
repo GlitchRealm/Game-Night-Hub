@@ -1,17 +1,17 @@
+import { NPCPortrait } from "./NPCPortrait";
+
 interface ResponseBoxProps {
+  npcId: string;
   npcName: string;
-  npcColor: string;
-  npcHatColor: string;
   responseText: string;
   onContinue: () => void;
 }
 
-export function ResponseBox({ npcName, npcColor, npcHatColor, responseText, onContinue }: ResponseBoxProps) {
+export function ResponseBox({ npcId, npcName, responseText, onContinue }: ResponseBoxProps) {
   return (
     <div className="dialogue-box">
-      <div className="dialogue-portrait" style={{ background: npcColor }}>
-        <div className="portrait-hat" style={{ background: npcHatColor }} />
-        <div className="portrait-face" />
+      <div className="dialogue-portrait">
+        <NPCPortrait npcId={npcId} size={72} />
       </div>
       <div className="dialogue-content">
         <div className="dialogue-name">{npcName}</div>

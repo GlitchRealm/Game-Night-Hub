@@ -1,0 +1,33 @@
+Here's a follow-up prompt to paste into Replit after the first one is working:
+
+
+Replit prompt: Night Shift — expansion pass
+The base game is built. Now expand it significantly across art, characters, and minigames. Do not rebuild from scratch — extend what exists.
+Art & atmosphere upgrades:
+
+Redraw the diner scene with more detail: add a ceiling fan (slow CSS rotation), a flickering neon "OPEN" sign in the window (CSS keyframe opacity pulse), coffee rings on the counter, a cracked vinyl stool, and a cat sleeping in the corner booth that occasionally stretches.
+Add a layered parallax rain effect on the window: two canvas layers at different speeds to give depth.
+The jukebox should cycle through 3 "moods" across the night — upbeat early, melancholy mid, slow and sparse near 6am — represented by changes in the ambient color temperature of the whole scene (warm yellow → cool blue → near-dark).
+Each NPC should have a hand-drawn-style pixel portrait (32x32, drawn with colored rectangles on canvas) that shows in the dialogue box. Give each one a distinct silhouette: Ray is broad-shouldered with a flat-top; Mara wears scrubs and has her hair up; Jamie is lanky with headphones around their neck; Bev is small, wrapped in a large coat, face partially obscured.
+
+Character depth upgrades:
+
+Expand each NPC to 7 dialogue nodes across a night (arrival, seated, first topic, second topic, order reminder, wrap-up, goodbye). Add internal monologue lines — small italicized text that appears briefly above their portrait before they speak, hinting at what they're not saying.
+Ray: his son left for another city after a fight about Ray's drinking. He quit drinking 40 days ago but hasn't told anyone. If the player asks twice about his son across two visits, he opens up on night 5.
+Mara: she's covering a colleague's shift because that colleague is sick — the same colleague she's been in love with for two years. She doesn't say this directly. Player choices that show empathy (not advice) unlock a journal entry in the closing screen.
+Jamie: is not studying for a test — they're writing a letter to a parent who may not have long to live. The cramming is a cover story. Picking up on inconsistencies in their story over nights 2–4 changes their ending.
+Bev: is the former owner of this diner. She sold it 11 years ago. She never says this. Clues are hidden in what she orders, where she sits, and one line on night 7 if the player has noticed all prior hints.
+
+New minigames (add all four):
+
+Coffee pour — a slow arc of liquid falls from a pot into a mug. The player clicks to stop it exactly when the mug hits the fill line. Too little = cold reaction. Too much = spill. The mug tilts slightly as it fills. Timing window gets tighter for impatient NPCs.
+Grill watch — three items on a flat-top grill, each with its own cook timer shown as a color-shifting rectangle beneath it (raw pink → golden → dark = burnt). Player clicks each item to flip it once at the right moment. Different NPCs have different "doneness" preferences shown by a small icon before cooking starts.
+Receipt math — at the end of each visit, a hand-written receipt appears with 3–5 line items and a total that may or may not have an error. Player has 15 seconds to spot the mistake and click the wrong line — or confirm it's correct. Getting it right adds to tips; getting it wrong causes a small story note.
+Last call cleanup — at 6am, a top-down view of the diner shows dirty tables with items to clear. Player drags items to a bus bin in a set number of moves. Fewer moves = higher "close score." The state of the diner at close affects the opening ambiance of the next night.
+
+Persistence upgrades:
+
+Add a "memory book" accessible from the closing screen: a visual journal that logs which NPCs came in each night, which story flags triggered, and a one-line "impression" written in the player character's voice.
+Track a hidden "attention" score per NPC (0–10) based on how closely the player engaged with their story. Don't show this number — only reflect it in NPC behavior and endings.
+
+Keep all pixel art hand-drawn with canvas rectangles and CSS shapes. No external image assets. Maintain the warm, handcrafted feel throughout.
