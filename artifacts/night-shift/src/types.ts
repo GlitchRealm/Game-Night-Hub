@@ -10,7 +10,6 @@ export interface DialogueNode {
   monologue?: string;
   orderTrigger?: boolean;
   choices: DialogueChoice[];
-  // Legacy compat
   greeting?: string;
   mid?: string;
   goodbye?: string;
@@ -46,6 +45,20 @@ export interface NightLogEntry {
   flagsTriggered: string[];
 }
 
+export interface IdleActivityState {
+  plantWaterLevel: number;        // 0-4, drains each 2 nights
+  plantFlowered: boolean;
+  inventoryCoffee: number;
+  inventoryPie: number;
+  inventoryEggs: number;
+  inventoryNapkins: number;
+  radioLoreHeard: string[];       // station IDs heard
+  bookPage: number;               // current page across nights
+  bookAnnotations: Record<number, string>; // page -> annotation
+  crosswordProgress: Record<string, string>; // night_clueId -> answer
+  doodleData: Record<number, string>; // night -> base64 dataURL
+}
+
 export interface GameState {
   currentNight: number;
   storyFlags: Record<string, boolean>;
@@ -54,6 +67,7 @@ export interface GameState {
   memoryBook: NightLogEntry[];
   attentionScores: Record<string, number>;
   lastCloseScore: number;
+  idle: IdleActivityState;
 }
 
 export type GamePhase =
@@ -66,4 +80,15 @@ export type GamePhase =
   | "end_of_night"
   | "memory_book";
 
-export type MinigameType = "coffee" | "grill" | "eggs" | "pancakes" | "pie";
+export type IdleActivity =
+  | "radio"
+  | "crossword"
+  | "doodle"
+  | "plant"
+  | "restock"
+  | "book"
+  | "window"
+  | "till"
+  | null;
+
+export type MinigameType = "coffee" | "grill" | null;

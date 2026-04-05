@@ -1,0 +1,25 @@
+Replit prompt: Night Shift — things to do between customers
+The diner sim is built with characters and minigames. Now fill the dead time between customer visits with interactive activities the player can choose to do while waiting. These should feel like real things a bored overnight diner worker would actually do — not game-y, just quiet and human. Extend the existing codebase, don't rebuild.
+Add a persistent "idle state" system:
+
+When no NPC is present, the diner enters idle mode. A subtle UI appears in the corner: a small activity menu with icons the player can click to start an activity. Activities are interruptible — if a customer arrives mid-activity, it pauses gracefully and resumes after they leave.
+Each activity has a small effect on the game: mood score, tip bonuses, story unlocks, or just flavor.
+
+New idle activities (build all of these):
+
+Radio tuning — a vintage radio sits behind the counter. Player clicks it to open a dial interface. Slowly dragging the dial left/right reveals static, brief snippets of other stations (a late-night talk show, a weather report, a foreign language station, a country song), and eventually the diner's own station. Some snippets contain background lore about the town. Landing exactly on a clear signal requires slow careful movement. Unlocks a "what you heard" entry in the memory book.
+Crossword puzzle — a folded newspaper sits on the counter. Player can open it to reveal a small 7x7 crossword. Clues are written in the player character's dry, tired voice ("4 across: what Ray pretends he doesn't miss"). Answers are hidden words related to the NPCs and their stories — solving a clue about an NPC before they arrive that night gives a small dialogue bonus with them. New puzzle each night.
+Doodle pad — a notepad next to the register. Player can click and drag to draw freely on it using a pixel pencil tool (3 colors: black, blue, red). Drawings are saved per night and shown as a small thumbnail in the memory book. No scoring — purely expressive. If the player draws something and Bev sees it on a later visit, she comments on it.
+Plant watering — a small succulent sits on the windowsill. Every 2 in-game nights it needs water. Player clicks it, a tiny watering animation plays. If neglected for 4 nights it wilts visually. If kept healthy through the whole run, it flowers on the final night and Mara notices and smiles — a small but earned moment.
+Restocking shelves — a back-room door can be clicked to enter a simple inventory view. Shelves show supplies: coffee, pie slices, eggs, napkins. Each has a count. Player can drag items from a supply box to restock. Running low on an item mid-service causes a minor fumble animation and a disappointed NPC reaction. Restocking ahead of time gives a quiet satisfaction — no fanfare, just full shelves.
+Reading — a dog-eared paperback sits under the counter. Player clicks to open it. Each night shows one new "page" — a short paragraph of a fictional noir novel, written in full. The novel's plot loosely mirrors what's happening with the NPCs. Player can add a handwritten annotation to any page (click a word, type a short note). Annotations persist in the memory book.
+Window watching — player clicks the rain-streaked window to enter a zoom-in view of the street outside. Occasionally a figure walks by, a car passes slowly, or a light turns on in an apartment across the street. These are ambient vignettes — tiny 3-second pixel animations, no interaction. But on certain nights, specific things happen outside that connect to NPC backstories (Ray's truck is parked across the street on night 3; a hospital shuttle stops briefly on night 5).
+Till counting — player can click the register at any time to open it and count the night's earnings so far. A simple drag-and-stack interface: coins and small bills represented as colored rectangles. Player manually arranges them into counted piles. Getting the count right earns a small tip bonus at close. It's meditative and purposeless-feeling, which is exactly right.
+
+Pacing rules:
+
+NPCs arrive on a schedule but with ±3 minute variance. A subtle ambient cue (door bell jingle sound effect via Web Audio API, or a visual glow on the door) signals a customer is about to arrive — giving the player ~10 seconds to wrap up what they're doing.
+Some activities (crossword, reading) accumulate progress across nights. Others (doodle, window watching) reset each night but leave a trace in the memory book.
+The cat in the corner booth reacts to idle time: if the player does nothing for 30 real seconds, the cat walks over and sits on the counter. Clicking the cat pets it. This does nothing except feel good.
+
+Keep the pixel art handcrafted aesthetic. All new UI elements should match the existing warm amber diner palette. No new external assets — everything drawn with canvas and CSS shapes as before.
