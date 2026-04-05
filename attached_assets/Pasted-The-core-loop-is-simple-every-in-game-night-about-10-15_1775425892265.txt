@@ -1,0 +1,30 @@
+The core loop is simple: every in-game "night" (about 10–15 minutes of play) a handful of regulars wander in between midnight and 6am. You take their order, optionally chat with them, and manage the grill. The magic is in the writing — each regular has a small arc across multiple nights, and your choices in conversation shift how their story ends. Think Papers Please meets Spiritfarer, but you're just making eggs at 3am.
+The pixel art style does most of the aesthetic heavy lifting. A warm amber-lit diner against a dark blue exterior. Rain on the window. A jukebox that slowly cycles songs. These aren't hard to build — they're mostly CSS animations and a well-chosen color palette.
+The tech stack for Replit is straightforward: vanilla HTML/CSS/JS with a single game.js managing state, or a lightweight React app if you want component structure. No backend needed unless you want save states, which can live in localStorage. Dialogue can be hardcoded in a JSON file to start, then optionally powered by an API call for dynamic NPC responses later.
+Here's how the game is structured:
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.25s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+VvisualizeVvisualize show_widget
+And here's the Replit prompt — copy this straight in:
+
+
+Replit prompt: Night Shift
+Build a cozy pixel-art diner simulation game called "Night Shift" that runs entirely in the browser (HTML, CSS, vanilla JS — no frameworks).
+The setting is a small 24-hour diner. The player is the overnight cook/cashier. Each playthrough covers one night from midnight to 6am. 1–3 NPC "regulars" arrive at staggered times, place orders, and have short dialogue exchanges with the player before leaving.
+Core systems to build:
+
+A pixel-art diner scene rendered on a <canvas> element (top-down or side-view). Include: a counter, 3 booths, a window showing a dark rainy street, and a jukebox. Use a warm amber/blue night palette.
+A time system: an in-game clock ticks from 12:00am to 6:00am. Real time is compressed (1 real minute = ~30 game minutes).
+An NPC system: load NPC data from a npcs.json file. Each NPC has: a name, a sprite color, a backstory blurb, an order they always request, and 3 dialogue nodes (greeting, mid-conversation, goodbye) with 2 player response choices each. Choices set boolean flags in game state.
+A cooking minigame: when an order is placed, show a simple timed interaction (e.g., flip a pancake or pour coffee before a meter runs out).
+A dialogue box UI overlay (bottom of screen): shows NPC portrait, name, their line, and 2 clickable response buttons.
+A closing screen at 6am showing: tips earned, a short recap of who came in, and any story flags triggered.
+Save state to localStorage so progress persists across sessions (which night the player is on, which story flags are set).
+
+Start with 4 NPCs in npcs.json: Ray (retired firefighter, orders black coffee), Mara (night nurse, orders pie), Jamie (college student, orders anything cheap), and Bev (unknown, unpredictable order each time).
+Aesthetic requirements: pixel font (use a Google Font like "Press Start 2P" or "Silkscreen"), warm amber interior lighting effect using CSS, rain animation on the window using a canvas layer or CSS keyframes, no gradients or photo assets — everything should be drawn with colored rectangles and CSS shapes.
+File structure: index.html, style.css, game.js, npcs.json. Comment the code clearly. Make it feel handcrafted and cozy, not corporate.

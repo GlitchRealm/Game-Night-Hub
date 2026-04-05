@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ray",
+    "name": "Ray",
+    "color": "#c0392b",
+    "hatColor": "#8e1a0e",
+    "backstory": "Retired firefighter, 34 years on the job. Comes in every night since his wife passed. Says the diner smells like her kitchen.",
+    "alwaysOrders": "black coffee",
+    "orderItem": "coffee",
+    "arrivalTime": 60,
+    "dialogueArc": [
+      {
+        "greeting": "Another night, huh. Just black coffee, if you got it.",
+        "choices": [
+          { "text": "Same as always, Ray.", "flag": "ray_acknowledged", "response": "Ha. Yeah. Same as always." },
+          { "text": "Rough night?", "flag": "ray_asked_about_night", "response": "Nah. Nights are fine. Mornings are harder." }
+        ]
+      },
+      {
+        "mid": "You ever notice how quiet it gets around 3am? Like the city holds its breath.",
+        "choices": [
+          { "text": "I like it, actually.", "flag": "ray_likes_quiet", "response": "Yeah. My wife used to hate the quiet. Said it made her think too loud. I used to agree." },
+          { "text": "Sometimes feels lonely.", "flag": "ray_lonely", "response": "That's about right. But lonely and alone are different things. I try to remember that." }
+        ]
+      },
+      {
+        "goodbye": "Coffee was good. Same time tomorrow?",
+        "choices": [
+          { "text": "I'll be here.", "flag": "ray_returning", "response": "Good. Me too." },
+          { "text": "Take care of yourself, Ray.", "flag": "ray_caredfor", "response": "...Thanks. I will." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mara",
+    "name": "Mara",
+    "color": "#2980b9",
+    "hatColor": "#1a5276",
+    "backstory": "Night shift nurse at St. Cecelia's. Has been on her feet for 10 hours. Orders pie because her mother used to make it.",
+    "alwaysOrders": "slice of pie",
+    "orderItem": "pie",
+    "arrivalTime": 120,
+    "dialogueArc": [
+      {
+        "greeting": "Hi. Can I get the pie? Whatever's left is fine.",
+        "choices": [
+          { "text": "Apple or cherry tonight?", "flag": "mara_offered_choice", "response": "Cherry. Please. You're a saint." },
+          { "text": "Long shift?", "flag": "mara_asked_shift", "response": "Is it that obvious? Twelve hours. But who's counting." }
+        ]
+      },
+      {
+        "mid": "I lost a patient last week. Twenty-three years old. I keep thinking about what I could've done different.",
+        "choices": [
+          { "text": "That's not on you.", "flag": "mara_reassured", "response": "People keep saying that. It helps less than you'd think. But... thanks." },
+          { "text": "That sounds really hard.", "flag": "mara_heard", "response": "It is. Most days I can set it down. Tonight I can't." }
+        ]
+      },
+      {
+        "goodbye": "This pie is perfect. Exactly what I needed.",
+        "choices": [
+          { "text": "You deserve it.", "flag": "mara_deserving", "response": "Some nights I believe that." },
+          { "text": "Same time next week?", "flag": "mara_scheduled", "response": "God willing. Get some sleep if you can." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jamie",
+    "name": "Jamie",
+    "color": "#27ae60",
+    "hatColor": "#1a7a40",
+    "backstory": "Junior at the university, studying something they're not sure about anymore. Comes in after late studio sessions. Orders whatever's cheapest.",
+    "alwaysOrders": "toast and eggs",
+    "orderItem": "eggs",
+    "arrivalTime": 200,
+    "dialogueArc": [
+      {
+        "greeting": "Hey — what's the cheapest thing you've got? Like actually cheapest.",
+        "choices": [
+          { "text": "Toast and eggs, three bucks.", "flag": "jamie_budget_helped", "response": "Perfect. Yes. That one." },
+          { "text": "Rough month?", "flag": "jamie_asked_money", "response": "Rough semester. Rough... existence? Sorry that's dramatic. I'm just tired." }
+        ]
+      },
+      {
+        "mid": "I declared my major in architecture but I think I did it because my dad's an architect. Is that a reason?",
+        "choices": [
+          { "text": "Some people never figure out what they want.", "flag": "jamie_perspective", "response": "That's... not comforting but also kind of is? I don't know." },
+          { "text": "What would you study if he wasn't?", "flag": "jamie_pushed_reflection", "response": "That's the first time anyone's asked me that. I think... marine biology? That's embarrassing to say out loud." }
+        ]
+      },
+      {
+        "goodbye": "Thanks. This was what I needed. The food and the... weirdly not-weird conversation.",
+        "choices": [
+          { "text": "Good luck figuring it out.", "flag": "jamie_encouraged", "response": "Yeah. Thanks. Maybe I'll switch majors. Maybe I'll just come back here." },
+          { "text": "Marine biology sounds good to me.", "flag": "jamie_validated_dream", "response": "Ha. Yeah. Maybe it does." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bev",
+    "name": "Bev",
+    "color": "#8e44ad",
+    "hatColor": "#5b2c6f",
+    "backstory": "Nobody knows much about Bev. She pays in cash. She's never ordered the same thing twice. She smiles like she knows something you don't.",
+    "alwaysOrders": "whatever feels right",
+    "orderItem": "pancakes",
+    "arrivalTime": 280,
+    "dialogueArc": [
+      {
+        "greeting": "I'll have... hmm. Surprise me. You look like someone who pays attention.",
+        "choices": [
+          { "text": "Pancakes it is.", "flag": "bev_pancake_order", "response": "Pancakes. Yes. I had a dream about pancakes once. It ended badly." },
+          { "text": "What are you in the mood for?", "flag": "bev_asked_mood", "response": "That's a question I ask myself constantly. Tonight? Something warm." }
+        ]
+      },
+      {
+        "mid": "Do you think places remember people? Like, after they're gone, the walls hold something?",
+        "choices": [
+          { "text": "I think people leave marks, yeah.", "flag": "bev_marks", "response": "I've been in a lot of places. I wonder sometimes what I've left behind." },
+          { "text": "That's a strange thing to wonder.", "flag": "bev_strange", "response": "I've been told that. I take it as a compliment." }
+        ]
+      },
+      {
+        "goodbye": "Everything here tastes like it means something. That's rare.",
+        "choices": [
+          { "text": "Come back sometime.", "flag": "bev_returning", "response": "I always do. You just might not know it's me." },
+          { "text": "What does it mean to you?", "flag": "bev_meaning", "response": "Now that's the right question. Think about it." }
+        ]
+      }
+    ]
+  }
+]
