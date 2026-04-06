@@ -528,6 +528,25 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; background: #0a
 .mb-impression { font-size: 7px; color: #9090a8; line-height: 2; font-style: italic; }
 .mb-flags { display: flex; flex-wrap: wrap; gap: 6px; }
 .mb-flag { font-size: 5px; color: #6a7888; background: rgba(60,50,80,0.5); padding: 3px 6px; letter-spacing: 1px; }
+.mb-section { margin-top: 16px; border-top: 1px solid rgba(160,120,220,0.2); padding-top: 12px; }
+.mb-section-title { font-size: 6px; color: #8060a0; letter-spacing: 3px; margin-bottom: 10px; }
+
+/* Radio lore */
+.mb-radio-lore { display: flex; flex-direction: column; gap: 6px; }
+.mb-lore-item { display: flex; align-items: center; gap: 8px; }
+.mb-lore-station { font-size: 6px; color: #a8c0d0; letter-spacing: 1px; }
+
+/* Doodle thumbnails */
+.mb-doodles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.mb-doodle-thumb { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mb-doodle-img { width: 60px; height: 60px; image-rendering: pixelated; border: 2px solid #3a2a5a; }
+.mb-doodle-label { font-size: 5px; color: #7060a0; letter-spacing: 1px; }
+
+/* Book annotations */
+.mb-annotation { display: flex; gap: 8px; margin-bottom: 6px; align-items: flex-start; }
+.mb-annotation-page { font-size: 5px; color: #6a5a80; min-width: 24px; }
+.mb-annotation-text { font-size: 6px; color: #c0a8e0; font-style: italic; }
+
 .mb-close {
   font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 12px 20px;
   background: #3a2a5a; color: #c090f0; border: 2px solid #5a3a80; cursor: pointer;
@@ -545,3 +564,389 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; background: #0a
   animation: fade-pulse 3s ease-in-out infinite;
 }
 @keyframes fade-pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+
+/* ========================================
+   DINER SCENE ADDITIONS
+   ======================================== */
+
+/* Windowsill plant */
+.windowsill-plant {
+  position: absolute; top: 178px; left: 24px; width: 28px; z-index: 4;
+  display: flex; flex-direction: column; align-items: center;
+  transition: all 0.5s ease;
+}
+.plant-pot { width: 20px; height: 10px; background: #c07040; border: 2px solid #8a4820; }
+.plant-stem { width: 3px; height: 14px; background: #5a8020; margin: 0 auto; }
+.plant-leaf { position: absolute; width: 10px; height: 8px; background: #5a9018; border: 1px solid #3a6010; top: 8px; }
+.plant-leaf-l { left: 4px; transform: rotate(-30deg); }
+.plant-leaf-r { right: 4px; transform: rotate(30deg); }
+.plant-flower { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; background: #f06080; border: 1px solid #c04060; }
+.windowsill-plant.plant-wilted .plant-stem { background: #6a6020; transform: rotate(12deg); }
+.windowsill-plant.plant-wilted .plant-leaf { background: #787840; }
+.windowsill-plant.plant-droopy .plant-stem { transform: rotate(6deg); }
+
+/* Counter radio */
+.counter-radio {
+  position: absolute; bottom: 62px; left: 18px; z-index: 4;
+}
+.cr-body { width: 32px; height: 18px; background: #3a2820; border: 2px solid #1a1010; position: relative; }
+.cr-speaker { position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; display: flex; flex-direction: column; gap: 2px; }
+.cr-slot { height: 1px; background: #5a3820; }
+.cr-dial { position: absolute; right: 6px; top: 5px; width: 8px; height: 8px; background: #c08840; border: 1px solid #8a5820; border-radius: 50%; }
+.cr-antenna { position: absolute; top: -10px; right: 5px; width: 2px; height: 12px; background: #5a4830; transform: rotate(10deg); }
+
+/* Cat on counter */
+.cat-on-counter {
+  position: absolute; bottom: 60px; left: 240px; z-index: 6;
+  animation: cat-walk-in 0.8s ease-out;
+}
+@keyframes cat-walk-in { from { transform: translateX(-40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.cat-counter-body { width: 26px; height: 10px; background: #6a5040; border: 2px solid #3a2820; }
+.cat-counter-head { width: 14px; height: 10px; background: #6a5040; border: 2px solid #3a2820; position: absolute; right: -4px; top: -8px; }
+.cat-counter-tail { position: absolute; bottom: 4px; left: -10px; width: 12px; height: 4px; background: #6a5040; border: 2px solid #3a2820; transform: rotate(-20deg); }
+
+/* ========================================
+   IDLE MENU
+   ======================================== */
+.idle-menu {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(8,10,20,0.95); border-top: 3px solid #2a1e14;
+  padding: 12px 20px; z-index: 18;
+  animation: slide-up 0.3s ease-out;
+}
+.idle-menu.arrival-warning { border-top-color: #d4843a; box-shadow: 0 -4px 20px rgba(212,132,58,0.3); }
+.idle-menu-label { font-size: 6px; color: #5a6a78; letter-spacing: 2px; margin-bottom: 10px; }
+.idle-menu-items {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.idle-menu-btn {
+  font-family: 'Press Start 2P', monospace; font-size: 6px;
+  padding: 8px 10px; background: rgba(20,24,38,0.9);
+  border: 2px solid #2a2e40; color: #8ab4e8; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  min-width: 52px; transition: background .1s, border-color .1s;
+  letter-spacing: 0;
+}
+.idle-menu-btn:hover { background: rgba(40,50,80,0.9); border-color: #5a6a88; color: #c8d8f0; }
+.idle-menu-icon { font-size: 16px; line-height: 1; }
+.idle-menu-text { font-size: 5px; color: #6a7888; letter-spacing: 1px; }
+
+/* Arrival cue */
+.arrival-cue {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  padding: 6px 10px; border: 2px solid #d4843a; background: rgba(40,20,0,0.6);
+  animation: arrival-pulse 1s ease-in-out infinite;
+}
+@keyframes arrival-pulse { 0%,100% { border-color: #d4843a; } 50% { border-color: #f5c26b; box-shadow: 0 0 12px rgba(245,194,107,0.4); } }
+.arrival-bell { font-size: 14px; }
+.arrival-text { font-size: 6px; color: #f5c26b; letter-spacing: 2px; }
+
+/* Cat on counter row */
+.cat-counter-row {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+  padding: 6px 10px; background: rgba(20,18,14,0.8); border: 1px solid #3a2e20;
+  cursor: pointer; transition: background .1s;
+}
+.cat-counter-row:hover { background: rgba(40,30,20,0.9); }
+.cat-counter-icon { font-size: 18px; }
+.cat-counter-label { font-size: 5px; color: #c8a060; letter-spacing: 1px; }
+
+/* ========================================
+   IDLE OVERLAY & SHARED PANEL
+   ======================================== */
+.idle-overlay {
+  position: absolute; inset: 0; background: rgba(4,6,14,0.88);
+  display: flex; align-items: center; justify-content: center; z-index: 30;
+}
+.idle-panel {
+  background: #0e1220; border: 4px solid #3a2e20;
+  padding: 22px 28px; min-width: 280px; max-width: 520px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;
+}
+.idle-title { font-size: 10px; color: #f5c26b; letter-spacing: 2px; }
+.idle-close {
+  font-family: 'Press Start 2P', monospace; font-size: 7px;
+  padding: 8px 14px; background: rgba(20,18,24,0.9);
+  border: 2px solid #3a3050; color: #6a7888; cursor: pointer; align-self: flex-start;
+  letter-spacing: 1px; transition: color .1s, border-color .1s;
+}
+.idle-close:hover { color: #c8d8f0; border-color: #5a6880; }
+.idle-action-btn {
+  font-family: 'Press Start 2P', monospace; font-size: 8px; padding: 10px 18px;
+  background: #d4843a; color: #0a0e1a; border: none; cursor: pointer;
+  letter-spacing: 2px; box-shadow: 4px 4px 0 #7a3a0a;
+  transition: transform .08s, box-shadow .08s; align-self: flex-start;
+}
+.idle-action-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #7a3a0a; }
+.idle-action-btn.btn-urgent { background: #e05050; box-shadow: 4px 4px 0 #801010; }
+.idle-action-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+/* ========================================
+   RADIO
+   ======================================== */
+.radio-panel { min-width: 340px; }
+.radio-body { display: flex; flex-direction: column; gap: 12px; }
+.radio-speaker {
+  width: 80px; height: 50px; background: #1a1410; border: 3px solid #3a2820;
+  display: flex; flex-direction: column; justify-content: space-evenly; padding: 6px 8px;
+}
+.speaker-slot { height: 3px; background: #2a2010; border: 1px solid #4a3828; }
+.radio-display {
+  padding: 8px 14px; background: #080c08; border: 2px solid #2a3820;
+  min-height: 26px; display: flex; align-items: center;
+}
+.radio-station-label { font-size: 8px; color: #7af0a0; letter-spacing: 2px; text-shadow: 0 0 8px rgba(120,240,160,0.6); }
+.radio-station-label.fading { opacity: 0.6; }
+.radio-static-label { font-size: 8px; color: #3a4838; letter-spacing: 3px; animation: static-flicker 0.15s steps(2) infinite; }
+@keyframes static-flicker { 0% { opacity: 0.4; } 100% { opacity: 0.8; } }
+.radio-dial-bar {
+  position: relative; height: 18px; background: #1a1810;
+  border: 2px solid #3a3020; cursor: ew-resize;
+}
+.station-tick { position: absolute; top: 2px; bottom: 2px; width: 1px; background: #5a4830; }
+.radio-needle {
+  position: absolute; top: 0; bottom: 0; width: 3px; background: #d4843a;
+  transform: translateX(-50%); cursor: ew-resize;
+  box-shadow: 0 0 6px rgba(212,132,58,0.8); transition: box-shadow .1s;
+}
+.radio-needle.needle-locked { background: #7af0a0; box-shadow: 0 0 10px rgba(120,240,160,0.8); }
+.radio-dial-hint { font-size: 5px; color: #4a5a58; letter-spacing: 2px; text-align: center; }
+.radio-text {
+  font-size: 6px; line-height: 2.2; letter-spacing: 1px; min-height: 40px;
+  padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid #1a1810;
+  font-style: italic;
+}
+.radio-static-text { color: #2a3828; animation: static-flicker 0.2s steps(3) infinite; }
+.radio-fade-text { color: #5a7858; }
+.radio-clear-text { color: #c0d8b8; }
+.radio-heard { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.radio-heard-label { font-size: 5px; color: #5a6a58; }
+.radio-heard-tag { font-size: 5px; color: #7af0a0; background: rgba(60,100,60,0.3); padding: 2px 6px; border: 1px solid #3a5038; }
+
+/* ========================================
+   CROSSWORD
+   ======================================== */
+.crossword-panel { min-width: 440px; }
+.crossword-layout { display: flex; gap: 20px; }
+.cw-grid { display: flex; flex-direction: column; flex-shrink: 0; }
+.cw-row { display: flex; }
+.cw-cell {
+  width: 26px; height: 26px; border: 1px solid #3a3040;
+  background: #f0ece0; position: relative; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .1s;
+}
+.cw-cell:hover { background: #e0d8c0; }
+.cw-black { width: 26px; height: 26px; background: #1a1820; border: 1px solid #0a0810; cursor: default; }
+.cw-selected { background: #c8d8f8; border-color: #5090e0; }
+.cw-solved { background: #c8f0c8; cursor: default; }
+.cw-num { position: absolute; top: 1px; left: 2px; font-size: 5px; color: #3a3050; font-family: monospace; }
+.cw-letter { font-size: 8px; color: #1a1a2a; font-family: 'Press Start 2P', monospace; }
+.cw-clues { flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; max-height: 200px; }
+.cw-clue-item {
+  font-size: 5px; color: #8a9ab8; letter-spacing: 1px; padding: 5px 8px;
+  border: 1px solid transparent; cursor: pointer; line-height: 2; transition: background .1s;
+}
+.cw-clue-item:hover { background: rgba(40,50,80,0.5); }
+.cw-clue-active { background: rgba(60,80,130,0.4); border-color: #3a4a70; color: #c0d0e8; }
+.cw-clue-done { color: #4a6a4a; text-decoration: line-through; cursor: default; }
+.cw-input-row { display: flex; gap: 8px; align-items: center; }
+.cw-input {
+  font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 8px 12px;
+  background: #0a0c18; border: 2px solid #3a4060; color: #c0d8f0;
+  flex: 1; letter-spacing: 4px; text-transform: uppercase;
+}
+.cw-input:focus { outline: none; border-color: #6a80c0; }
+.cw-submit {
+  font-family: 'Press Start 2P', monospace; font-size: 10px; padding: 8px 14px;
+  background: #3a5080; color: #c0d8f0; border: 2px solid #5a70a0; cursor: pointer;
+}
+.cw-submit:hover { background: #4a60a0; }
+
+/* ========================================
+   DOODLE PAD
+   ======================================== */
+.doodle-panel { min-width: 280px; align-items: center; }
+.doodle-meta { font-size: 6px; color: #5a6a78; letter-spacing: 1px; }
+.doodle-colors { display: flex; gap: 10px; align-items: center; }
+.doodle-swatch {
+  width: 24px; height: 24px; border: 3px solid transparent; cursor: pointer;
+  transition: border-color .1s;
+}
+.doodle-swatch:hover, .active-swatch { border-color: #f5c26b; }
+.doodle-clear {
+  font-family: 'Press Start 2P', monospace; font-size: 5px; padding: 5px 8px;
+  background: rgba(30,20,20,0.8); border: 1px solid #3a2020; color: #8a6060; cursor: pointer;
+  margin-left: 6px;
+}
+.doodle-canvas {
+  border: 3px solid #3a3020; image-rendering: pixelated;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.2); width: 200px; height: 150px;
+}
+
+/* ========================================
+   PLANT WATERING
+   ======================================== */
+.plant-panel { min-width: 260px; align-items: center; }
+.plant-meta { font-size: 7px; color: #8a9ab8; line-height: 2; letter-spacing: 1px; text-align: center; }
+.plant-scene { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.water-level-bar { display: flex; gap: 5px; }
+.water-pip { width: 14px; height: 8px; border: 2px solid #3a5060; transition: background .3s; }
+.pip-full  { background: #4080c0; }
+.pip-empty { background: #1a2030; }
+.plant-watered-msg { font-size: 8px; color: #7af0a0; letter-spacing: 2px; }
+.idle-action-btn.btn-urgent { background: #e07030; }
+
+/* ========================================
+   RESTOCKING SHELVES
+   ======================================== */
+.restock-panel { min-width: 360px; }
+.restock-shelves { display: flex; flex-direction: column; gap: 10px; }
+.shelf-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px;
+  background: rgba(16,14,12,0.8); border: 2px solid #2a2018;
+}
+.shelf-item.stock-low   { border-color: #602018; }
+.shelf-item.stock-mid   { border-color: #6a5010; }
+.shelf-item.stock-ok    { border-color: #204018; }
+.shelf-icon { font-size: 18px; }
+.shelf-info { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.shelf-label { font-size: 6px; color: #9aacb8; letter-spacing: 1px; }
+.shelf-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.shelf-bar { flex: 1; height: 6px; background: #1a1810; border: 1px solid #3a3020; }
+.shelf-bar-fill { height: 100%; background: #5a9028; transition: width .3s; }
+.shelf-item.stock-low .shelf-bar-fill   { background: #b03020; }
+.shelf-item.stock-mid .shelf-bar-fill   { background: #c08020; }
+.shelf-count { font-size: 5px; color: #6a7888; white-space: nowrap; }
+.shelf-add-btn {
+  font-family: 'Press Start 2P', monospace; font-size: 5px; padding: 6px 8px;
+  background: rgba(30,40,20,0.8); border: 2px solid #3a5020; color: #7aac48; cursor: pointer;
+  white-space: nowrap; transition: background .1s;
+}
+.shelf-add-btn:hover:not(:disabled) { background: rgba(50,70,30,0.9); }
+.shelf-add-btn:disabled { opacity: 0.4; cursor: default; }
+.restock-note { font-size: 6px; color: #5a6a58; letter-spacing: 1px; line-height: 2; }
+
+/* ========================================
+   BOOK READING
+   ======================================== */
+.book-panel { min-width: 380px; }
+.book-wrapper { display: flex; flex-direction: column; gap: 10px; }
+.book-page {
+  background: #f5f0e8; border: 2px solid #c8b890; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 2px 2px 0 #8a7060;
+}
+.book-page-title { font-size: 6px; color: #5a3820; letter-spacing: 1px; border-bottom: 1px solid #c8b090; padding-bottom: 6px; }
+.book-page-text { font-size: 6px; color: #2a1808; line-height: 2.5; letter-spacing: 0; font-family: Georgia, serif; }
+.book-annotation { display: flex; gap: 6px; align-items: flex-start; margin-top: 4px; border-top: 1px dashed #b09070; padding-top: 6px; }
+.annotation-mark { font-size: 10px; color: #2060c0; }
+.book-annotation em { font-size: 6px; color: #2060c0; line-height: 2; font-family: Georgia, serif; }
+.book-annotate-row { display: flex; gap: 8px; }
+.annotation-input {
+  font-family: Georgia, serif; font-size: 7px; padding: 6px 10px;
+  background: #f5f0e8; border: 2px solid #a08060; color: #2a1808; flex: 1;
+}
+.annotation-input:focus { outline: none; border-color: #2060c0; }
+.annotation-save {
+  font-family: 'Press Start 2P', monospace; font-size: 6px; padding: 6px 10px;
+  background: #2040a0; color: #c0d0f0; border: none; cursor: pointer;
+}
+.annotation-btn {
+  font-family: 'Press Start 2P', monospace; font-size: 5px; padding: 6px 10px;
+  background: rgba(20,20,30,0.4); border: 1px dashed #3a4060; color: #5a6888; cursor: pointer;
+  align-self: flex-start;
+}
+.annotation-btn:hover { color: #8ab4e8; border-color: #5a6890; }
+.book-nav { display: flex; justify-content: space-between; align-items: center; }
+.book-page-num { font-size: 5px; color: #5a6a78; letter-spacing: 2px; }
+
+/* ========================================
+   WINDOW WATCHING
+   ======================================== */
+.window-panel { min-width: 320px; align-items: center; }
+.window-canvas { border: 4px solid #1a1820; image-rendering: pixelated; }
+.window-caption {
+  font-size: 6px; color: #6a8088; letter-spacing: 1px; text-align: center;
+  line-height: 2; min-height: 24px; font-style: italic;
+}
+
+/* ========================================
+   TILL COUNTING
+   ======================================== */
+.till-panel { min-width: 400px; }
+.till-tray {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  padding: 12px; background: #1a1408; border: 2px solid #3a2808;
+}
+.till-denom {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 54px;
+}
+.till-pile { position: relative; width: 28px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 10px; }
+.till-coin {
+  position: absolute; border: 1px solid rgba(0,0,0,0.4);
+  transition: bottom .15s ease;
+}
+.till-denom-label { font-size: 6px; color: #8a7858; letter-spacing: 1px; }
+.till-count { font-size: 7px; color: #c0a860; }
+.till-buttons { display: flex; gap: 4px; }
+.till-btn {
+  font-family: 'Press Start 2P', monospace; font-size: 8px; width: 22px; height: 22px;
+  background: rgba(30,24,12,0.9); border: 2px solid #4a3818; color: #a07830;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background .1s;
+}
+.till-btn:hover { background: rgba(60,44,16,0.9); }
+.till-total { font-size: 8px; color: #c0a860; letter-spacing: 2px; }
+.till-total span { color: #d4843a; }
+.till-total .total-match { color: #7af0a0; }
+
+/* ========================================
+   DINER DOOR
+   ======================================== */
+.diner-door {
+  position: absolute; bottom: 130px; right: 120px; z-index: 3;
+  width: 30px;
+}
+.door-panel {
+  width: 30px; height: 52px;
+  background: #3a2010; border: 3px solid #2a1408; border-bottom: none;
+}
+.door-window {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 16px; background: #0a1220; border: 2px solid #1a0a04;
+}
+.door-handle {
+  position: absolute; top: 28px; right: 3px;
+  width: 3px; height: 6px; background: #c08040; border: 1px solid #805020;
+}
+.diner-door.door-glow .door-window {
+  background: #3a1808;
+  box-shadow: 0 0 12px 4px rgba(212,132,58,0.6), inset 0 0 6px rgba(212,132,58,0.3);
+  animation: door-pulse 1.2s ease-in-out infinite;
+}
+.door-arrival-ring {
+  position: absolute; inset: -8px; border: 3px solid rgba(212,132,58,0.4);
+  animation: ring-expand 1.4s ease-out infinite;
+}
+@keyframes door-pulse {
+  0%,100% { box-shadow: 0 0 8px 3px rgba(212,132,58,0.5); }
+  50% { box-shadow: 0 0 18px 6px rgba(245,194,107,0.8); }
+}
+@keyframes ring-expand {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ========================================
+   INVENTORY FUMBLE
+   ======================================== */
+.fumble-notice {
+  position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+  z-index: 35; font-size: 7px; color: #e06050; letter-spacing: 1px;
+  background: rgba(10,6,6,0.9); border: 2px solid #602020;
+  padding: 8px 14px; animation: pop-in 0.3s ease-out;
+  white-space: nowrap;
+}
+

@@ -67,7 +67,9 @@ export function Game() {
   const [catOnCounter, setCatOnCounter] = useState(false);
   const [arrivalSoon, setArrivalSoon] = useState(false);
   const [catPetted, setCatPetted] = useState(false);
+  const [fumbleNotice, setFumbleNotice] = useState("");
   const idleTimerRef = useRef<ReturnType<typeof setTimeout>>();
+  const fumbleTimerRef = useRef<ReturnType<typeof setTimeout>>();
   const arrivalCuedRef = useRef(false);
 
   const clockRunning = phase === "playing" || phase === "dialogue" || phase === "cooking";
@@ -126,14 +128,33 @@ export function Game() {
       setNpcQueue((q) => q.slice(1));
       const name = next.name;
       setVisitedNPCs((v) => v.includes(name) ? v : [...v, name]);
-      // Pause idle activity gracefully
       setIdleActivity(null);
       setCatOnCounter(false);
+
+      // Crossword bonus: check if player solved a clue about this NPC before they arrived
+      const crosswordProgress = gameState.idle.crosswordProgress;
+      const nightKey = `${gameState.currentNight}_`;
+      const npcClueSolved = Object.keys(crosswordProgress).some(
+        (k) => k.startsWith(nightKey) && crosswordProgress[k]
+      );
+      if (npcClueSolved) {
+        addAttention(next.id, 2);
+      }
+
+      // Plant flowers on night 7+ if watered (Mara gets a special note)
+      const isHighNight = gameState.currentNight >= 7;
+      const plantHealthy = gameState.idle.plantWaterLevel >= 3;
+      if (isHighNight && plantHealthy && next.id === "mara" && !gameState.storyFlags["plant_flowered_noticed"]) {
+        setFlag("plant_flowered_noticed");
+        updateIdle({ plantFlowered: true });
+        addRecap("Mara noticed the plant had flowered.");
+      }
+
       setActiveNPC({ npc: next, state: "dialogue", dialogueStep: 0, responded: false });
       setPhase("dialogue");
       arrivalCuedRef.current = false;
     }
-  }, [gameMinutes, phase, activeNPC, npcQueue]);
+  }, [gameMinutes, phase, activeNPC, npcQueue, gameState.idle, gameState.currentNight, gameState.storyFlags, addAttention, setFlag, updateIdle, addRecap]);
 
   function startNight() {
     resetClock();
@@ -157,7 +178,42 @@ export function Game() {
     const sorted = [...allNpcs].sort((a, b) => a.arrivalTime - b.arrivalTime);
     const offset = (night - 1) % sorted.length;
     const rotated = [...sorted.slice(offset), ...sorted.slice(0, offset)];
-    return rotated.slice(0, count);
+    // Add ±3 minute arrival variance per NPC
+    return rotated.slice(0, count).map((npc) => ({
+      ...npc,
+      arrivalTime: npc.arrivalTime + Math.floor((Math.random() - 0.5) * 6),
+    }));
+  }
+
+  function showFumble(msg: string) {
+    setFumbleNotice(msg);
+    clearTimeout(fumbleTimerRef.current);
+    fumbleTimerRef.current = setTimeout(() => setFumbleNotice(""), 2800);
+  }
+
+  function depleteInventory(orderItem: string): boolean {
+    const idle = gameState.idle;
+    let low = false;
+    const patch: Partial<typeof idle> = {};
+    if (orderItem === "coffee") {
+      const next = Math.max(0, idle.inventoryCoffee - 1);
+      patch.inventoryCoffee = next;
+      if (next <= 2) low = true;
+    } else if (orderItem === "pie") {
+      const next = Math.max(0, idle.inventoryPie - 1);
+      patch.inventoryPie = next;
+      if (next <= 1) low = true;
+    } else if (orderItem === "eggs") {
+      const next = Math.max(0, idle.inventoryEggs - 1);
+      patch.inventoryEggs = next;
+      if (next <= 2) low = true;
+    } else if (orderItem === "pancakes") {
+      const next = Math.max(0, idle.inventoryEggs - 1);
+      patch.inventoryEggs = next;
+      if (next <= 2) low = true;
+    }
+    updateIdle(patch as any);
+    return low;
   }
 
   function handleDialogueChoice(choiceIndex: number) {
@@ -221,6 +277,13 @@ export function Game() {
 
   function handleMinigameSuccess() {
     addTip(2.5);
+    if (activeNPC) {
+      const isLow = depleteInventory(activeNPC.npc.orderItem);
+      if (isLow) {
+        const itemName = activeNPC.npc.orderItem;
+        showFumble(`Running low on ${itemName}. Check the back room.`);
+      }
+    }
     setCurrentMinigame(null);
     setPhase("dialogue");
     setTimeout(() => setActiveNPC((prev) => prev ? { ...prev, state: "dialogue" } : prev), 200);
@@ -229,6 +292,7 @@ export function Game() {
   function handleMinigameFail() {
     setCurrentMinigame(null);
     setPhase("dialogue");
+    addRecap("Order came out rough.");
     setTimeout(() => setActiveNPC((prev) => prev ? { ...prev, state: "dialogue" } : prev), 200);
   }
 
@@ -287,7 +351,8 @@ export function Game() {
   return (
     <div className="game-wrapper">
       <ClockDisplay time={displayTime()} night={gameState.currentNight} />
-      <DinerScene activeNPC={activeNPC} gameMinutes={gameMinutes} plantLevel={idle.plantWaterLevel} catOnCounter={catOnCounter} />
+      <DinerScene activeNPC={activeNPC} gameMinutes={gameMinutes} plantLevel={idle.plantWaterLevel} catOnCounter={catOnCounter} arrivalSoon={arrivalSoon} />
+      {fumbleNotice && <div className="fumble-notice">{fumbleNotice}</div>}
 
       {/* Dialogue */}
       {(phase === "dialogue" || phase === "playing") && activeNPC && !showResponse && activeNPC.state === "dialogue" && (
